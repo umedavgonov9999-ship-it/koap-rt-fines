@@ -1,6 +1,7 @@
 package com.example.tajikistanfines
 
 import android.os.Bundle
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -9,7 +10,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -86,10 +86,19 @@ object MockData {
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent {
-            MaterialTheme {
-                FinesApp()
+        try {
+            setContent {
+                MaterialTheme(colorScheme = lightColorScheme()) {
+                    FinesApp()
+                }
             }
+        } catch (e: Throwable) {
+            val tv = TextView(this).apply {
+                text = "Ошибка запуска:\n\n${e.javaClass.simpleName}: ${e.message}"
+                textSize = 16f
+                setPadding(40, 120, 40, 40)
+            }
+            setContentView(tv)
         }
     }
 }
